@@ -357,7 +357,7 @@ window.midiSend=(freq,delay,dur,vol)=>{if(!midiPort)return false;const n=Math.ma
 window.midiStop=()=>{midiTimers.forEach(clearTimeout);midiTimers.clear();if(midiPort)midiPort.send([176,123,0])};
 if(navigator.requestMIDIAccess){
  navigator.requestMIDIAccess().then(a=>{
-  const bind=()=>{const list=[...a.inputs.values()];midiPort=[...(a.outputs?a.outputs.values():[])].find(o=>!/network|session|through/i.test(o.name))||null;list.forEach(p=>p.onmidimessage=e=>{const[s,n,v]=e.data;if((s&240)===144&&v>0){Studio.setVelocity(v);midiOn(n)}else if((s&240)===128||(s&240)===144){press(n,false);held.delete(n);Studio.off(n)}});
+  const bind=()=>{const list=[...a.inputs.values()];midiPort=[...(a.outputs?a.outputs.values():[])].find(o=>/piano|yamaha|p-?\d{3}|usb/i.test(o.name))||null;list.forEach(p=>p.onmidimessage=e=>{const[s,n,v]=e.data;if((s&240)===144&&v>0){Studio.setVelocity(v);midiOn(n)}else if((s&240)===128||(s&240)===144){press(n,false);held.delete(n);Studio.off(n)}});
    $('status').textContent=list.length?'Collegato: '+list[0].name:'Nessun piano collegato: usa i tasti a schermo';
    $('webmidi').textContent=list.length?'Collegato: '+list[0].name:'Nessun piano collegato'};
   a.onstatechange=bind;bind();
